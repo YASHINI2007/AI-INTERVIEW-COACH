@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Greenroom — AI Interview Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="logo">
+        <span class="logo-mark"></span>
+        <span class="logo-text font-display">Greenroom</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#how">How it works</a>
+        <a href="#rounds">Rounds</a>
+        <a href="#dashboard">Your progress</a>
+      </nav>
+      <button class="nav-cta">Enter the greenroom <span class="chev">›</span></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">AI INTERVIEW COACH</div>
+        <h1 class="font-display h1">
+          Rehearse the room,<br />before you're in the room.
+        </h1>
+        <p class="hero-sub">
+          Greenroom runs full mock interviews with an AI interviewer that
+          listens, interrupts, and follows up like a real one does — then
+          hands you one honest note per take.
+        </p>
+        <div class="hero-actions">
+          <button class="primary-btn">Start a free take <span>→</span></button>
+          <button class="ghost-btn">See a sample transcript</button>
+        </div>
+        <div class="hero-proof">
+          <span class="check">✓</span>
+          <span>Built for behavioral, technical &amp; system design loops</span>
+        </div>
+      </div>
+
+      <!-- LIVE TAKE WIDGET -->
+      <div class="widget">
+        <div class="widget-top-row">
+          <span class="widget-round-tag" id="roundTag">Round 1 · Behavioral</span>
+          <span class="call-time font-mono" id="callTime">00:00</span>
+        </div>
+
+        <div class="cue-card">
+          <div class="cue-label">CUE CARD</div>
+          <p class="cue-text" id="cueText">
+            Tell me about a time you disagreed with a teammate. What did you do?
+          </p>
+        </div>
+
+        <div class="widget-mid">
+          <div class="dial-wrap">
+            <svg width="76" height="76" viewBox="0 0 76 76">
+              <circle cx="38" cy="38" r="30" fill="none" stroke="var(--line)" stroke-width="6" />
+              <circle id="dialProgress" cx="38" cy="38" r="30" fill="none" stroke="var(--line-bright)"
+                stroke-width="6" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="188.5"
+                transform="rotate(-90 38 38)" />
+            </svg>
+            <span class="dial-center font-mono" id="dialPct">0%</span>
+          </div>
+          <div class="waveform" id="waveform">
+            <!-- bars injected by JS -->
+          </div>
+        </div>
+
+        <div class="pace-row">
+          <span class="pace-dot" id="paceDot"></span>
+          <span class="pace-label" id="paceLabel">Press record to start your take</span>
+        </div>
+
+        <div class="widget-actions">
+          <button class="record-btn" id="recordBtn">
+            <span id="recordIcon">●</span>
+            <span id="recordLabel">Record take</span>
+          </button>
+          <button class="skip-btn" id="skipBtn">Next cue card</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="section-head">
+      <div class="eyebrow">WHAT HAPPENS IN THE ROOM</div>
+      <h2 class="font-display h2">Not a quiz. A rehearsal.</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">◐</div>
+        <h3>Live transcript &amp; filler tracking</h3>
+        <p>Every take is transcribed as you speak, with "um", "like", and dead air flagged in the margin — not after the fact.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">◎</div>
+        <h3>Role-specific cue cards</h3>
+        <p>Question sets pulled from real loops for the role and level you're prepping for, not a generic bank.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✦</div>
+        <h3>Instant note, not a score</h3>
+        <p>You get one clear note per take — the single thing to fix next — instead of a vague grade that tells you nothing.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">↗</div>
+        <h3>Callbacks across takes</h3>
+        <p>Greenroom remembers your last five takes and tells you what actually improved, round over round.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS / ROUNDS -->
+  <section class="how" id="how">
+    <div class="section-head">
+      <div class="eyebrow">THE THREE ROUNDS</div>
+      <h2 class="font-display h2">Same order as the real loop.</h2>
+      <p class="section-sub">
+        Most loops run behavioral first, then technical, then design or
+        strategy. Greenroom rehearses them in that order so the transition
+        between rounds isn't the first time you've felt it.
+      </p>
+    </div>
+    <div class="rounds-row" id="rounds">
+      <div class="round-card">
+        <span class="round-num font-mono">Round 1</span>
+        <h3 class="font-display round-name">Behavioral</h3>
+        <p class="round-cue">"Tell me about a time you disagreed with a teammate. What did you do?"</p>
+      </div>
+      <div class="round-card">
+        <span class="round-num font-mono">Round 2</span>
+        <h3 class="font-display round-name">Technical</h3>
+        <p class="round-cue">"How would you design a rate limiter for a public API?"</p>
+      </div>
+      <div class="round-card">
+        <span class="round-num font-mono">Round 3</span>
+        <h3 class="font-display round-name">System Design</h3>
+        <p class="round-cue">"Walk me through how you'd scale a notifications service to 10M users."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="dash-section" id="dashboard">
+    <div class="dash-inner">
+      <div>
+        <div class="eyebrow">YOUR PROGRESS</div>
+        <h2 class="font-display h2">The note changes.<br />That's how you know it's working.</h2>
+        <p class="section-sub">
+          Every take is scored against your own last five — not a stranger's
+          average. Greenroom surfaces the one habit that's costing you the
+          most right now.
+        </p>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <span class="dash-card-title">Last 5 takes · Behavioral</span>
+          <span class="dash-streak font-mono">5 take streak</span>
+        </div>
+
+        <div class="bar-row">
+          <span class="bar-label">Clarity</span>
+          <div class="bar-track"><div class="bar-fill" style="width:82%"></div></div>
+          <span class="bar-pct font-mono">82</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Structure</span>
+          <div class="bar-track"><div class="bar-fill" style="width:64%"></div></div>
+          <span class="bar-pct font-mono">64</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Pacing</span>
+          <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
+          <span class="bar-pct font-mono">90</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Specificity</span>
+          <div class="bar-track"><div class="bar-fill" style="width:55%"></div></div>
+          <span class="bar-pct font-mono">55</span>
+        </div>
+
+        <div class="dash-note">
+          <span class="note-icon">✦</span>
+          <span>Next note: land your answer's outcome in the first sentence.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING CTA -->
+  <section class="cta">
+    <h2 class="font-display cta-h2">Book your next take.</h2>
+    <p class="cta-sub">No signup wall for the first round. Just you, a cue card, and the clock.</p>
+    <button class="primary-btn">Enter the greenroom <span>→</span></button>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="logo">
+        <span class="logo-mark"></span>
+        <span class="logo-text font-display">Greenroom</span>
+      </div>
+      <span class="footer-note">AI Interview Coach — practice the room before you're in it.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
