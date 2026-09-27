@@ -1,0 +1,358 @@
+/* ================================
+   GLOBAL DARK THEME
+================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080b14;
+  color: #f5f7ff;
+  font-family: Arial, sans-serif;
+}
+
+/* ================================
+   MOCK INTERVIEW PAGE
+================================ */
+
+.mock-interview-page {
+  min-height: calc(100vh - 70px);
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(79, 70, 229, 0.16),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 85% 70%,
+      rgba(37, 99, 235, 0.12),
+      transparent 30%
+    ),
+    #080b14;
+
+  padding: 55px 7%;
+
+  color: #ffffff;
+}
+
+/* ================================
+   MAIN CONTAINER
+================================ */
+
+.mock-interview-container {
+  max-width: 1250px;
+
+  margin: 0 auto;
+
+  padding: 42px;
+
+  background: rgba(17, 23, 39, 0.92);
+
+  border: 1px solid #252d42;
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* ================================
+   BADGE
+================================ */
+
+.mock-badge {
+  display: inline-block;
+
+  padding: 8px 17px;
+
+  border-radius: 30px;
+
+  background: rgba(99, 102, 241, 0.14);
+
+  border: 1px solid rgba(99, 102, 241, 0.3);
+
+  color: #a5b4fc;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.4px;
+
+  margin-bottom: 18px;
+}
+
+/* ================================
+   HEADING
+================================ */
+
+.mock-interview-container h1 {
+  margin: 0;
+
+  font-size: 34px;
+
+  font-weight: 750;
+
+  color: #ffffff;
+
+  letter-spacing: -0.8px;
+}
+
+.mock-subtitle {
+  margin-top: 12px;
+
+  margin-bottom: 34px;
+
+  font-size: 17px;
+
+  color: #8d98ae;
+}
+
+/* ================================
+   INTERVIEW OPTIONS
+================================ */
+
+.interview-options {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 28px;
+}
+
+/* ================================
+   CARD
+================================ */
+
+.interview-option {
+  min-height: 140px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 24px;
+
+  padding: 25px 28px;
+
+  border-radius: 18px;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+
+  box-sizing: border-box;
+}
+
+/* ================================
+   IT CARD
+================================ */
+
+.it-option {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(30, 64, 175, 0.22),
+      rgba(17, 24, 39, 0.8)
+    );
+
+  border: 1px solid #263f73;
+}
+
+.it-option:hover {
+  transform: translateY(-6px);
+
+  border-color: #3b82f6;
+
+  box-shadow:
+    0 15px 35px rgba(37, 99, 235, 0.18);
+}
+
+/* ================================
+   NON IT CARD
+================================ */
+
+.nonit-option {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(109, 40, 217, 0.20),
+      rgba(17, 24, 39, 0.8)
+    );
+
+  border: 1px solid #49316f;
+}
+
+.nonit-option:hover {
+  transform: translateY(-6px);
+
+  border-color: #8b5cf6;
+
+  box-shadow:
+    0 15px 35px rgba(139, 92, 246, 0.18);
+}
+
+/* ================================
+   ICON
+================================ */
+
+.option-icon {
+  width: 76px;
+
+  height: 76px;
+
+  min-width: 76px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 20px;
+
+  font-size: 34px;
+
+  background: rgba(37, 99, 235, 0.15);
+
+  border: 1px solid rgba(59, 130, 246, 0.25);
+}
+
+.nonit-option .option-icon {
+  background: rgba(139, 92, 246, 0.15);
+
+  border-color: rgba(139, 92, 246, 0.25);
+}
+
+/* ================================
+   CONTENT
+================================ */
+
+.option-content {
+  flex: 1;
+}
+
+.option-content h2 {
+  margin: 0 0 8px;
+
+  font-size: 21px;
+
+  color: #ffffff;
+
+  font-weight: 700;
+}
+
+.option-content p {
+  margin: 0;
+
+  color: #929db3;
+
+  font-size: 15.5px;
+
+  line-height: 1.5;
+}
+
+/* ================================
+   ARROW
+================================ */
+
+.option-arrow {
+  width: 46px;
+
+  height: 46px;
+
+  min-width: 46px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(59, 130, 246, 0.14);
+
+  border: 1px solid rgba(59, 130, 246, 0.2);
+
+  color: #60a5fa;
+
+  font-size: 28px;
+
+  transition: 0.25s ease;
+}
+
+.nonit-option .option-arrow {
+  background: rgba(139, 92, 246, 0.14);
+
+  border-color: rgba(139, 92, 246, 0.2);
+
+  color: #a78bfa;
+}
+
+.interview-option:hover .option-arrow {
+  transform: translateX(6px);
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 900px) {
+  .interview-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .mock-interview-page {
+    padding: 25px 15px;
+  }
+
+  .mock-interview-container {
+    padding: 25px 20px;
+  }
+
+  .mock-interview-container h1 {
+    font-size: 28px;
+  }
+
+  .interview-option {
+    padding: 20px;
+
+    gap: 16px;
+  }
+
+  .option-icon {
+    width: 60px;
+
+    height: 60px;
+
+    min-width: 60px;
+
+    font-size: 27px;
+  }
+
+  .option-content h2 {
+    font-size: 18px;
+  }
+
+  .option-content p {
+    font-size: 14px;
+  }
+
+  .option-arrow {
+    width: 40px;
+
+    height: 40px;
+
+    min-width: 40px;
+  }
+}

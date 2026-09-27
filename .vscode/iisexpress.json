@@ -1,0 +1,6 @@
+{
+  "port": 15679,
+  "path": "./",
+  "clr": "v4.0",
+  "protocol": "http"
+}
